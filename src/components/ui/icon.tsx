@@ -3,7 +3,6 @@ import { DiJava, DiMsqlServer } from "react-icons/di";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiMail } from "react-icons/hi";
 import {
-  SiBootstrap,
   SiCss,
   SiDocker,
   SiGithubcopilot,
@@ -26,7 +25,6 @@ import {
   SiAngular,
   SiDotnet,
   SiFigma,
-  SiFormik,
   SiJest,
   SiJsonwebtokens,
   SiLaravel,
@@ -38,6 +36,13 @@ import {
   SiTestinglibrary,
   SiVitest,
   SiZod,
+  SiSass,
+  SiQuasar,
+  SiPinia,
+  SiFormik,
+  SiBootstrap,
+  SiNodedotjs,
+  SiExpress,
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 
@@ -47,7 +52,6 @@ const iconMap: Record<string, IconType> = {
   FaGithub,
   FaLinkedin,
   HiMail,
-  SiBootstrap,
   SiCss,
   SiDocker,
   SiGithubcopilot,
@@ -70,7 +74,6 @@ const iconMap: Record<string, IconType> = {
   SiAngular,
   SiDotnet,
   SiFigma,
-  SiFormik,
   SiJest,
   SiJsonwebtokens,
   SiLaravel,
@@ -82,6 +85,13 @@ const iconMap: Record<string, IconType> = {
   SiTestinglibrary,
   SiVitest,
   SiZod,
+  SiSass,
+  SiQuasar,
+  SiPinia,
+  SiFormik,
+  SiBootstrap,
+  SiNodedotjs,
+  SiExpress,
   TbBrandCSharp,
 };
 

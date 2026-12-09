@@ -28,7 +28,7 @@ export function Header({ activeSection }: HeaderProps) {
           <span className="text-primary">.</span>
         </a>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <ul className="flex items-center gap-1">
             {t.nav.map((link) => {
               const sectionId = link.href.replace("#", "");
@@ -54,7 +54,7 @@ export function Header({ activeSection }: HeaderProps) {
           <LanguageSwitcher />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher />
 
           <button
@@ -74,7 +74,7 @@ export function Header({ activeSection }: HeaderProps) {
       </nav>
 
       {isMenuOpen && (
-        <div className="border-t border-border bg-background/95 px-4 py-4 md:hidden">
+        <div className="border-t border-border bg-background/95 px-4 py-4 lg:hidden">
           <ul className="flex flex-col gap-1">
             {t.nav.map((link) => {
               const sectionId = link.href.replace("#", "");

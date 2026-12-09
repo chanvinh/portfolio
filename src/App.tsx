@@ -6,7 +6,7 @@ import { Experience } from "@/components/sections/experience";
 import { Contact } from "@/components/sections/contact";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 
-const sectionIds = ["home", "about", "experience", "contact"];
+const sectionIds = ["home", "about", "experience", "projects", "contact"];
 
 export default function App() {
   const activeSection = useScrollSpy(sectionIds);
@@ -19,6 +19,7 @@ export default function App() {
         <Home />
         <About />
         <Experience />
+        <Experience section="projects" />
         <Contact />
       </main>
 

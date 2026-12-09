@@ -44,6 +44,7 @@ export interface LocaleData {
     productivityLabel?: string;
     items: Record<string, ExperienceTranslation>;
   };
+  projects: LocaleData["experience"];
   contact: {
     title: string;
     subtitle: string;

@@ -1,16 +1,28 @@
-import { experienceEntries } from "@/data/experiences";
+import { experienceEntries, projectEntries } from "@/data/experiences";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionWrapper, FadeIn } from "@/components/layout/section-wrapper";
 import { useLocale } from "@/context/locale-context";
 import { ExperienceCard } from "@/components/sections/experience-card";
 
-export function Experience() {
+const entriesBySection = {
+  experience: experienceEntries,
+  projects: projectEntries,
+};
+
+interface ExperienceProps {
+  section?: keyof typeof entriesBySection;
+}
+
+export function Experience({ section = "experience" }: ExperienceProps) {
   const { t } = useLocale();
   const { title, subtitle, techStackLabel, productivityLabel, items } =
-    t.experience;
+    t[section];
 
   return (
-    <SectionWrapper id="experience" className="bg-surface/30">
+    <SectionWrapper
+      id={section}
+      className={section === "experience" ? "bg-surface/30" : ""}
+    >
       <SectionHeading title={title} subtitle={subtitle} />
 
       <div className="relative mx-auto max-w-3xl">
@@ -20,7 +32,7 @@ export function Experience() {
         />
 
         <div className="space-y-8">
-          {experienceEntries.map((entry, index) => {
+          {entriesBySection[section].map((entry, index) => {
             const translation = items[entry.id];
             if (!translation) return null;
 

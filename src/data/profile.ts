@@ -1,10 +1,10 @@
 export const profile = {
   brand: "ZhenRong",
-  fullName: "Vinh Ung",
+  fullName: "Ung Chan Vinh",
   avatar: `${import.meta.env.BASE_URL}images/avatar.png`,
-  resumeUrl: `${import.meta.env.BASE_URL}cv/${encodeURIComponent("CV_Ung Chan Vinh.pdf")}`,
+  resumeUrl: `${import.meta.env.BASE_URL}cv/CV_Ung_Chan_Vinh_v2.pdf`,
   email: "chanvinh41@gmail.com",
-  phone: "+84 (070) 333-7127",
+  phone: "+84 703 337 127",
   phoneHref: "tel:+840703337127",
-  location: "HoChiMinh, Vietnam",
+  location: "Ho Chi Minh City, Vietnam",
 };

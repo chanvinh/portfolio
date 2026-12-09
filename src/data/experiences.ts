@@ -1,6 +1,7 @@
 export interface ExperienceEntry {
   id: string;
   techStack: string;
+  href?: string;
   productivityToolsEn?: string;
   productivityToolsVi?: string;
 }
@@ -9,30 +10,41 @@ export const experienceEntries: ExperienceEntry[] = [
   {
     id: "fis",
     techStack:
-      "Vue.js, Quasar, SCSS, Vitest, C#, ASP.NET Core, Pinia, SQL Server, Postman",
-    productivityToolsEn:
-      "GitHub Copilot (Used for backend service implementation and automated test-case generation)",
-    productivityToolsVi:
-      "GitHub Copilot (Sử dụng để triển khai dịch vụ backend và tự động tạo kịch bản kiểm thử).",
+      "Vue.js, Quasar, Pinia, SCSS, Vitest, C#, ASP.NET Core, SQL Server",
   },
   {
     id: "pubcare",
     techStack:
-      "Next.js, React.js, TypeScript, React Hook Form, Redux Toolkit, i18n, Jest, PHP Laravel, Docker, MySQL",
+      "Next.js, React, TypeScript, Redux Toolkit, React Hook Form, Jest, PHP Laravel, MySQL, Docker",
   },
   {
     id: "ucaro",
     techStack:
-      "Next.js, React.js, TypeScript, React Hook Form, Redux Toolkit, i18n, Jest",
+      "Next.js, React, TypeScript, Redux Toolkit, React Hook Form, Yup, i18n, Jest",
   },
   {
     id: "nehop",
     techStack:
-      "Next.js, React.js, Java Spring Boot, PostgreSQL, RESTful APIs, TypeScript, React Hook Form, Redux Toolkit, i18n, Jest",
+      "Next.js, React, TypeScript, Redux Toolkit, Java Spring Boot, PostgreSQL, Jest",
   },
   {
     id: "core-banking",
     techStack:
-      "Next.js, React.js, TypeScript, React Hook Form, Redux Toolkit, i18n, Jest",
+      "Next.js, React, TypeScript, Redux Toolkit, Redux Saga, Jest",
+  },
+];
+
+export const projectEntries: ExperienceEntry[] = [
+  {
+    id: "document-template-library",
+    href: "https://github.com/chanvinh/document-template-library",
+    techStack:
+      "Next.js 15, React 19, TypeScript, Tiptap, shadcn/ui, Tailwind CSS, Node.js, Express 5, MongoDB (Mongoose)",
+  },
+  {
+    id: "tutor-app",
+    href: "https://github.com/chanvinh/tutor-app",
+    techStack:
+      "Next.js 16, React 19, TypeScript, NextAuth, Prisma, PostgreSQL, Zod, Tailwind CSS, LLM API",
   },
 ];

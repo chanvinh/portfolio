@@ -29,6 +29,16 @@ export function ExperienceCard({
     <div className="rounded-xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-primary/30">
       <div className="space-y-1">
         <h3 className="text-highlight font-semibold">{translation.role}</h3>
+        {entry.href && (
+          <a
+            href={entry.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="break-all text-base text-primary hover:underline"
+          >
+            {entry.href.replace("https://", "")}
+          </a>
+        )}
       </div>
 
       <div className="mt-3 space-y-2 text-base leading-relaxed">

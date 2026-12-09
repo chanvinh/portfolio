@@ -20,7 +20,7 @@ export function Home() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <div className="flex flex-col-reverse items-start gap-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+        <div className="flex flex-col items-start gap-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
