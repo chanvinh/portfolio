@@ -13,6 +13,7 @@ export interface LocaleData {
   };
   profile: {
     role: string;
+    location: string;
     hero: {
       greeting: {
         before: string;

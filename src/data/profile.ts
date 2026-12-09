@@ -6,5 +6,4 @@ export const profile = {
   email: "chanvinh41@gmail.com",
   phone: "+84 703 337 127",
   phoneHref: "tel:+840703337127",
-  location: "Ho Chi Minh City, Vietnam",
 };

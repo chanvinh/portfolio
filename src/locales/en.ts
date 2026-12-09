@@ -18,6 +18,7 @@ export const en: LocaleData = {
   },
   profile: {
     role: "Full-Stack Software Engineer",
+    location: "Ho Chi Minh City, Vietnam",
     hero: {
       greeting: {
         before: "Hi! I'm Chan Vinh, A ",
@@ -111,14 +112,14 @@ export const en: LocaleData = {
     techStackLabel: "Tech stack:",
     items: {
       "document-template-library": {
-        role: "Document Template Library · Solo, full-stack · 11/2026",
+        role: "Document Template Library · Solo, full-stack",
         highlights: [
           "Built a web app to pick Word templates (contracts, reports), edit them in a rich-text editor and export back to .docx.",
           "Wrote an Express API that converts DOCX→HTML (mammoth) and HTML→DOCX, with per-user file storage protected against path traversal; unit-tested with the Node.js test runner.",
         ],
       },
       "tutor-app": {
-        role: "Tutor Marketplace Platform · Solo, full-stack · 05/2026 - 06/2026",
+        role: "Tutor Marketplace Platform · Solo, full-stack",
         highlights: [
           "Built a tutor-hiring platform with student, tutor and admin roles: booking requests, lessons, materials, assignments, submissions and notifications on a 17-model Prisma schema.",
           "Implemented NextAuth login, email verification, role-protected routes and Zod-validated API inputs.",

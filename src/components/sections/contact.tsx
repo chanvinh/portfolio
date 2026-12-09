@@ -33,7 +33,7 @@ export function Contact() {
     {
       icon: HiLocationMarker,
       label: info.location,
-      value: profile.location,
+      value: t.profile.location,
     },
   ];
 

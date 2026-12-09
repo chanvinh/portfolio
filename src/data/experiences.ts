@@ -36,15 +36,15 @@ export const experienceEntries: ExperienceEntry[] = [
 
 export const projectEntries: ExperienceEntry[] = [
   {
-    id: "document-template-library",
-    href: "https://github.com/chanvinh/document-template-library",
-    techStack:
-      "Next.js 15, React 19, TypeScript, Tiptap, shadcn/ui, Tailwind CSS, Node.js, Express 5, MongoDB (Mongoose)",
-  },
-  {
     id: "tutor-app",
     href: "https://github.com/chanvinh/tutor-app",
     techStack:
       "Next.js 16, React 19, TypeScript, NextAuth, Prisma, PostgreSQL, Zod, Tailwind CSS, LLM API",
+  },
+  {
+    id: "document-template-library",
+    href: "https://github.com/chanvinh/document-template-library",
+    techStack:
+      "Next.js 15, React 19, TypeScript, Tiptap, shadcn/ui, Tailwind CSS, Node.js, Express 5, MongoDB (Mongoose)",
   },
 ];
