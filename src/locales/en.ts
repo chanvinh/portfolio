@@ -112,14 +112,14 @@ export const en: LocaleData = {
     techStackLabel: "Tech stack:",
     items: {
       "document-template-library": {
-        role: "Document Template Library · Solo, full-stack",
+        role: "Document Template Library · Full-Stack Developer",
         highlights: [
           "Built a web app to pick Word templates (contracts, reports), edit them in a rich-text editor and export back to .docx.",
           "Wrote an Express API that converts DOCX→HTML (mammoth) and HTML→DOCX, with per-user file storage protected against path traversal; unit-tested with the Node.js test runner.",
         ],
       },
       "tutor-app": {
-        role: "Tutor Marketplace Platform · Solo, full-stack",
+        role: "Tutor Marketplace Platform · Full-Stack Developer",
         highlights: [
           "Built a tutor-hiring platform with student, tutor and admin roles: booking requests, lessons, materials, assignments, submissions and notifications on a 17-model Prisma schema.",
           "Implemented NextAuth login, email verification, role-protected routes and Zod-validated API inputs.",

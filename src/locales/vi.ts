@@ -113,14 +113,14 @@ export const vi: LocaleData = {
     techStackLabel: "Công nghệ:",
     items: {
       "document-template-library": {
-        role: "Document Template Library · Tự phát triển, full-stack",
+        role: "Document Template Library · Lập trình viên Full-Stack",
         highlights: [
           "Xây dựng web app chọn mẫu Word (hợp đồng, báo cáo), chỉnh sửa bằng trình soạn thảo rich-text và xuất lại file .docx.",
           "Viết API Express chuyển đổi DOCX→HTML (mammoth) và HTML→DOCX, lưu tệp riêng cho từng người dùng và chống tấn công path traversal; kiểm thử đơn vị bằng Node.js test runner.",
         ],
       },
       "tutor-app": {
-        role: "Tutor Marketplace Platform · Tự phát triển, full-stack",
+        role: "Tutor Marketplace Platform · Lập trình viên Full-Stack",
         highlights: [
           "Xây dựng nền tảng thuê gia sư với vai trò học viên, gia sư và quản trị viên: yêu cầu đặt lịch, buổi học, tài liệu, bài tập, bài nộp và thông báo trên cơ sở dữ liệu Prisma gồm 17 bảng.",
           "Triển khai đăng nhập NextAuth, xác thực email, phân quyền trang theo vai trò và kiểm tra dữ liệu đầu vào API bằng Zod.",
