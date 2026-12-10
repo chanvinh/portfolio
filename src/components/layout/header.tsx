@@ -1,101 +1,97 @@
 import { useState } from "react";
-import { HiMenu, HiX } from "react-icons/hi";
+import { HiDownload, HiMenu, HiX } from "react-icons/hi";
 import { profile } from "@/data/profile";
 import { useLocale } from "@/context/locale-context";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { buttonStyles } from "@/components/ui/primitives";
 
-interface HeaderProps {
-  activeSection: string;
-}
-
-export function Header({ activeSection }: HeaderProps) {
+export function Header({ activeSection }: { activeSection: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useLocale();
+  const close = () => setIsMenuOpen(false);
 
-  const handleNavClick = () => setIsMenuOpen(false);
+  const linkClass = (id: string) =>
+    `rounded-md px-3 py-2 text-sm transition-colors ${
+      activeSection === id ? "text-foreground" : "text-muted hover:text-foreground"
+    }`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <nav
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
-        aria-label="Main navigation"
+    <header
+      className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md"
+      onKeyDown={(e) => e.key === "Escape" && close()}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
       >
-        <a
-          href="#home"
-          className="text-highlight font-bold tracking-tight transition-colors hover:text-primary"
-        >
-          {profile.brand}
-          <span className="text-primary">.</span>
+        {t.nav.skipToContent}
+      </a>
+
+      <nav
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
+        aria-label="Main"
+      >
+        <a href="#top" className="flex items-center gap-2.5 rounded-md" onClick={close}>
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border font-mono text-[10px] font-medium">
+            {profile.monogram}
+          </span>
+          <span className="hidden text-sm font-medium sm:inline">{profile.fullName}</span>
         </a>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <ul className="flex items-center gap-1">
-            {t.nav.map((link) => {
-              const sectionId = link.href.replace("#", "");
-              const isActive = activeSection === sectionId;
+        <ul className="hidden items-center lg:flex">
+          {t.nav.links.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                className={linkClass(link.id)}
+                aria-current={activeSection === link.id ? "location" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className={`rounded-lg px-3 py-2 text-base font-medium transition-colors duration-200 ${
-                      isActive
-                        ? "text-primary"
-                        : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
+        <div className="flex items-center gap-2">
           <LanguageSwitcher />
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden">
-          <LanguageSwitcher />
-
+          <ThemeToggle />
+          <a
+            href={profile.resumeUrl}
+            download
+            className={`${buttonStyles.secondary} hidden !py-1.5 sm:inline-flex`}
+          >
+            <HiDownload className="h-4 w-4" aria-hidden="true" />
+            {t.nav.downloadCv}
+          </a>
           <button
             type="button"
-            className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-foreground"
+            className={`${buttonStyles.icon} lg:hidden`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? t.header.closeMenu : t.header.openMenu}
+            aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {isMenuOpen ? (
-              <HiX className="h-5 w-5" />
-            ) : (
-              <HiMenu className="h-5 w-5" />
-            )}
+            {isMenuOpen ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
 
       {isMenuOpen && (
-        <div className="border-t border-border bg-background/95 px-4 py-4 lg:hidden">
-          <ul className="flex flex-col gap-1">
-            {t.nav.map((link) => {
-              const sectionId = link.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={handleNavClick}
-                    className={`block rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                      isActive
-                        ? "bg-surface text-primary"
-                        : "text-muted hover:bg-surface hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
+        <div id="mobile-menu" className="border-t border-border px-5 py-3 lg:hidden">
+          <ul className="flex flex-col">
+            {t.nav.links.map((link) => (
+              <li key={link.id}>
+                <a href={`#${link.id}`} onClick={close} className={`block ${linkClass(link.id)}`}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li className="sm:hidden">
+              <a href={profile.resumeUrl} download onClick={close} className={`block ${linkClass("")}`}>
+                {t.nav.downloadCv}
+              </a>
+            </li>
           </ul>
         </div>
       )}

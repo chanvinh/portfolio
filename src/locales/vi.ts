@@ -3,153 +3,233 @@ import type { LocaleData } from "./types";
 export const vi: LocaleData = {
   meta: {
     description:
-      "Portfolio cá nhân giới thiệu dự án, kỹ năng và kinh nghiệm làm việc.",
+      "Ung Chấn Vinh — Kỹ sư phần mềm Full-Stack (thiên Frontend): React, Next.js, TypeScript. Case study dự án enterprise, dự án cá nhân và kinh nghiệm.",
   },
-  nav: [
-    { label: "Trang chủ", href: "#home" },
-    { label: "Giới thiệu", href: "#about" },
-    { label: "Kinh nghiệm", href: "#experience" },
-    { label: "Dự án", href: "#projects" },
-    { label: "Liên hệ", href: "#contact" },
-  ],
-  header: {
+  nav: {
+    links: [
+      { id: "case-studies", label: "Case Study" },
+      { id: "experience", label: "Kinh nghiệm" },
+      { id: "stack", label: "Kiến trúc & Stack" },
+      { id: "contact", label: "Liên hệ" },
+    ],
+    downloadCv: "Tải CV",
     openMenu: "Mở menu",
     closeMenu: "Đóng menu",
+    skipToContent: "Bỏ qua tới nội dung",
+    switchToLight: "Chuyển sang giao diện sáng",
+    switchToDark: "Chuyển sang giao diện tối",
+    language: "Ngôn ngữ",
   },
-  profile: {
-    role: "Kỹ sư phần mềm Full-Stack",
-    location: "TP. Hồ Chí Minh, Việt Nam",
-    hero: {
-      greeting: {
-        before: "Xin chào! Tôi là Chấn Vinh, một ",
-        highlight: "Kỹ sư phần mềm Full-Stack",
-        after: " tại Việt Nam",
-      },
-      subtitle: {
-        line1: "Tôi thích giải quyết vấn đề và",
-        line2: {
-          before: "xây dựng những ",
-          highlight: "trải nghiệm web tốt hơn.",
-        },
-      },
-      resumeButton: "CV của tôi",
-    },
-    about: {
-      sectionLabel: "Giới thiệu & Kỹ năng",
-      introTitle: "Xin chào! Tôi là {name}, {role}",
-      intro:
-        "Kỹ sư phần mềm Full-Stack với hơn 4 năm kinh nghiệm phát triển ứng dụng web doanh nghiệp cho khách hàng trong lĩnh vực ngân hàng, y tế, giáo dục và tài chính, bao gồm khách hàng Nhật Bản. Thế mạnh: React/Next.js + TypeScript ở frontend và REST API bằng ASP.NET Core, Java Spring Boot, PHP Laravel. Làm việc trực tiếp với khách hàng từ khâu yêu cầu đến UAT, đảm nhận vai trò trưởng nhóm phụ (sub-leader) và hướng dẫn lập trình viên mới. Ba lần đạt giải Dự án của năm (Project of the Year) tại ISB Vietnam.",
-      expertiseTitle: "Giao tiếp với khách hàng & học hỏi liên tục",
-      expertise:
-        "Tôi đọc hiểu, làm rõ và xác nhận đặc tả, yêu cầu nghiệp vụ với khách hàng bằng tiếng Anh, và có kinh nghiệm làm việc với khách hàng Nhật Bản. Hiện đang học kiến trúc Microservices, CI/CD với GitHub Actions và AWS.",
-      techStackTitle: "Công nghệ sử dụng",
-    },
+  hero: {
+    eyebrow: "Ung Chan Vinh · Full-Stack Software Engineer",
+    title: "Kiến trúc Frontend và triển khai Full-Stack cho hệ thống web enterprise.",
+    lead:
+      "Hơn 4 năm xây dựng ứng dụng web enterprise cho khách hàng ngân hàng, y tế, giáo dục, nhà hàng – khách sạn và tài chính, bao gồm khách hàng Nhật Bản. Thế mạnh React / Next.js + TypeScript, cùng REST API trên ASP.NET Core, Java Spring Boot và PHP Laravel. Làm việc trực tiếp với khách hàng từ requirement đến UAT, đảm nhận vai trò sub-leader và mentor cho các bạn junior.",
+    availability: "Sẵn sàng cho vị trí Middle+ / Senior Full-Stack & Frontend",
+    primaryCta: "Xem Case Study",
+    secondaryCta: "Liên hệ",
+    metrics: [
+      { value: "4+", label: "Năm kinh nghiệm" },
+      { value: "3×", label: "Project of the Year tại ISB Vietnam" },
+      { value: "5", label: "Hệ thống enterprise đã triển khai" },
+      { value: "Client-facing", label: "Sub-leader & mentor" },
+    ],
   },
-  experience: {
-    title: "Kinh nghiệm",
+  caseStudies: {
+    eyebrow: "01 — Case Study",
+    title: "Các dự án kỹ thuật tiêu biểu",
     subtitle:
-      "5 dự án doanh nghiệp tại ISB Vietnam (IVC) trong lĩnh vực ngân hàng, nhà hàng - khách sạn, giáo dục, y tế và tài chính, ở vai trò trưởng nhóm phụ và làm việc trực tiếp với khách hàng.",
-    techStackLabel: "Công nghệ:",
-    productivityLabel: "Công cụ năng suất:",
+      "Dự án enterprise thực hiện tại ISB Vietnam. Tên khách hàng và thông tin bảo mật đã được lược bỏ.",
+    teamOf: "Team {n} người",
+    contextLabel: "Bối cảnh & Quy mô",
+    ownershipLabel: "Phạm vi phụ trách & Kiến trúc",
+    impactLabel: "Quyết định chính & Tác động",
+    stackLabel: "Stack",
+    expand: "Xem chi tiết",
+    collapse: "Thu gọn",
     items: {
       fis: {
-        role: "Financial Information System · Lập trình viên Full-Stack · Nhóm 7 người · 06/2026 - Hiện tại",
-        highlights: [
-          "Phụ trách trọn vẹn các mô-đun tạo, hiển thị PDF và chữ ký số (frontend Vue.js/Quasar, dịch vụ ASP.NET Core).",
-          "Xây dựng API ASP.NET Core và truy vấn SQL Server cho siêu dữ liệu tài liệu, quản lý phiên bản, trạng thái phê duyệt và lịch sử ký số.",
-          "Tổ chức quản lý trạng thái phía frontend bằng Pinia và xây dựng các thành phần Quasar tái sử dụng cho danh sách, xem trước và màn hình phê duyệt tài liệu.",
-          "Chuyển các quy tắc tuân thủ và quy trình tài liệu của các bên liên quan thành thiết kế kỹ thuật; phân tích và sửa nhanh lỗi trong giai đoạn UAT của khách hàng.",
-          "Viết kiểm thử đơn vị bằng Vitest cho logic trạng thái tài liệu và ký số; áp dụng GitHub Copilot để viết mã dịch vụ và tạo kịch bản kiểm thử, giảm 20% thời gian bàn giao tính năng.",
+        title: "Financial Information System",
+        domain: "Tài chính · Tuân thủ chứng từ",
+        role: "Full-Stack Developer",
+        summary:
+          "Luồng tạo, hiển thị PDF và ký số end-to-end, kèm trạng thái phê duyệt và lịch sử audit chữ ký.",
+        headline: "−20% thời gian delivery tính năng",
+        context:
+          "Nền tảng chứng từ tài chính: tài liệu được tạo, quản lý phiên bản, phê duyệt và ký số theo quy tắc tuân thủ và quy trình chứng từ của stakeholder. Team 7 người.",
+        ownership: [
+          "Phụ trách end-to-end module tạo PDF, hiển thị PDF và ký số: frontend Vue.js/Quasar và service ASP.NET Core.",
+          "Xây dựng API ASP.NET Core và truy vấn SQL Server cho metadata, phiên bản, trạng thái phê duyệt và lịch sử audit chữ ký.",
+          "Tổ chức state frontend bằng Pinia và xây dựng component Quasar tái sử dụng cho danh sách, xem trước và màn hình phê duyệt.",
+        ],
+        impact: [
+          "Áp dụng GitHub Copilot để sinh code service và test case, giảm 20% thời gian delivery tính năng.",
+          "Chuyển hoá quy tắc tuân thủ và quy trình chứng từ thành thiết kế kỹ thuật.",
+          "Phân tích và hot-fix lỗi trong giai đoạn UAT với khách hàng.",
+          "Viết unit test Vitest cho logic trạng thái chứng từ và ký số.",
         ],
       },
       pubcare: {
-        role: "Pubcare — SaaS quản lý hàng chờ phòng khám · Lập trình viên Full-Stack · Nhóm 5 người · 04/2026 - Hiện tại",
-        highlights: [
-          "Xây dựng chức năng xếp hàng chờ khám, đặt lịch hẹn trực tuyến và thông báo tự động bằng Next.js và Laravel.",
-          "Triển khai RBAC và kiểm tra dữ liệu chặt chẽ cho API của nhân viên y tế; tái cấu trúc quản lý trạng thái phía frontend.",
-          "Thiết kế bảng MySQL cho bệnh nhân, lịch hẹn, phiếu xếp hàng và vai trò nhân viên; triển khai migration, model Eloquent và kiểm tra dữ liệu đầu vào bằng Laravel.",
-          "Xây dựng màn hình trạng thái hàng chờ thời gian thực cho lễ tân và bác sĩ, cùng form đặt lịch nhiều bước bằng React Hook Form.",
-          "Thiết lập môi trường phát triển bằng Docker để mọi lập trình viên dùng chung một cấu hình; viết kiểm thử Jest cho các thành phần đặt lịch và hàng chờ.",
-          "Dẫn dắt trao đổi yêu cầu với khách hàng và xử lý các vấn đề nghiêm trọng trong UAT trước khi phát hành.",
+        title: "Pubcare — Clinic Queue Management SaaS",
+        domain: "Y tế · SaaS",
+        role: "Full-Stack Developer",
+        summary:
+          "Xếp hàng bệnh nhân, đặt lịch khám online và thông báo tự động, cùng màn hình hàng đợi real-time cho lễ tân và bác sĩ.",
+        headline: "Dẫn dắt requirement → UAT với khách hàng",
+        context:
+          "SaaS quản lý hàng đợi phòng khám cho lễ tân và bác sĩ. Team 5 người, làm việc trực tiếp với khách hàng về requirement.",
+        ownership: [
+          "Xây dựng tính năng xếp hàng bệnh nhân, đặt lịch online và thông báo tự động với Next.js và Laravel.",
+          "Thiết kế bảng MySQL cho bệnh nhân, lịch hẹn, phiếu xếp hàng và vai trò nhân viên; viết Laravel migration, Eloquent model và request validation.",
+          "Xây dựng màn hình trạng thái hàng đợi real-time và form đặt lịch nhiều bước với React Hook Form.",
+        ],
+        impact: [
+          "Triển khai RBAC và validation chặt chẽ cho API dành cho nhân viên y tế.",
+          "Dẫn dắt thảo luận requirement với khách hàng và xử lý các UAT blocker nghiêm trọng trước khi release.",
+          "Dựng môi trường local bằng Docker để mọi developer chạy cùng một stack.",
+          "Refactor quản lý state frontend; viết Jest test cho component đặt lịch và hàng đợi.",
         ],
       },
-      ucaro: {
-        role: "University Admission & Registration System · Lập trình viên Frontend · Nhóm 10 người · 05/2025 - 04/2026 · ★ Dự án của năm",
-        highlights: [
-          "Xây dựng luồng tuyển sinh và đăng ký nhiều bước, responsive, thân thiện SEO và lưu giữ trạng thái.",
-          "Tạo thư viện thành phần biểu mẫu tái sử dụng có kiểm tra dữ liệu (React Hook Form + Yup), tăng 15% hiệu suất phát triển của nhóm và giảm lỗi khi gửi biểu mẫu.",
-          "Tích hợp REST API cho nộp hồ sơ, tải lên tài liệu, theo dõi trạng thái hồ sơ và tra cứu kết quả.",
-          "Triển khai đa ngôn ngữ (i18n) và áp dụng Next.js SSR/SSG, chia nhỏ mã (code splitting) và tải trang theo nhu cầu (lazy loading).",
-          "Duy trì độ bao phủ kiểm thử đơn vị với Jest và tiêu chuẩn lập trình frontend nhất quán.",
+      admission: {
+        title: "University Admission & Registration System",
+        domain: "Giáo dục · Public-facing",
+        role: "Frontend Developer",
+        summary:
+          "Luồng tuyển sinh và đăng ký nhiều bước, responsive, thân thiện SEO, giữ state xuyên suốt và hỗ trợ đa ngôn ngữ.",
+        headline: "+15% hiệu suất phát triển của team",
+        context:
+          "Cổng tuyển sinh công khai: nộp hồ sơ, upload tài liệu, theo dõi trạng thái và tra cứu kết quả, đa ngôn ngữ. Team 10 người.",
+        ownership: [
+          "Xây dựng thư viện form component tái sử dụng có validation (React Hook Form + Yup) cho cả team.",
+          "Xây dựng luồng tuyển sinh và đăng ký nhiều bước với state được lưu giữ.",
+          "Áp dụng Next.js SSR/SSG, code splitting, lazy-loaded route; triển khai i18n.",
+          "Tích hợp REST API cho nộp hồ sơ, upload tài liệu, theo dõi trạng thái và tra cứu kết quả.",
+        ],
+        impact: [
+          "Thư viện form dùng chung giúp tăng 15% hiệu suất phát triển của team và giảm lỗi khi submit form.",
+          "Duy trì unit test coverage bằng Jest và chuẩn coding frontend thống nhất.",
+          "Project of the Year, ISB Vietnam (01/2026).",
         ],
       },
-      nehop: {
-        role: "Hospitality Management System · Lập trình viên Full-Stack · Nhóm 20 người · 05/2024 - 05/2025",
-        highlights: [
-          "Viết tài liệu Thiết kế chi tiết (DD) và Kiểm thử đơn vị (UT) cho các tính năng từ đầu đến cuối.",
-          "Phát triển REST API bằng Spring Boot cho xếp hàng đặt chỗ, đặt bàn và tính hóa đơn.",
-          "Triển khai xác thực JWT và phân quyền theo vai trò cho nhân viên, quản lý và quản trị viên trong Spring Boot.",
-          "Thiết kế và tối ưu cấu trúc dữ liệu, truy vấn PostgreSQL để đảm bảo tính nhất quán dữ liệu và hiệu năng.",
-          "Xây dựng giao diện tương thích mọi màn hình và thành phần biểu mẫu tái sử dụng bằng Next.js và React Hook Form.",
-          "Thống nhất đặc tả API với nhóm frontend bằng bộ request Postman.",
+      banking: {
+        title: "Banking Transaction System",
+        domain: "Ngân hàng · Giao dịch lõi",
+        role: "Frontend Developer",
+        summary:
+          "Module lõi tiền gửi và cho vay, luồng giao dịch bất đồng bộ an toàn và các màn hình phê duyệt nhiều dữ liệu.",
+        headline: "2× Project of the Year",
+        context: "Các module web lõi ngân hàng cho nghiệp vụ tiền gửi và cho vay, team 15 người.",
+        ownership: [
+          "Phát triển module lõi ngân hàng (tiền gửi, cho vay) với Next.js và TypeScript.",
+          "Xử lý luồng giao dịch bất đồng bộ và side effect của API một cách an toàn với Redux Saga.",
+          "Xây dựng màn hình nhiều dữ liệu (danh sách giao dịch, bộ lọc, phân trang, luồng phê duyệt) với UI hiển thị theo quyền.",
         ],
-      },
-      "core-banking": {
-        role: "Banking Transaction System · Lập trình viên Frontend · Nhóm 15 người · 05/2022 - 05/2024 · ★ Dự án của năm 2023 & 2024",
-        highlights: [
-          "Phát triển các mô-đun ngân hàng cốt lõi (xử lý gửi tiền và cho vay) bằng Next.js và TypeScript.",
-          "Xử lý an toàn các luồng giao dịch bất đồng bộ và các tác vụ gọi API bằng Redux Saga.",
-          "Xây dựng các màn hình nhiều dữ liệu (danh sách giao dịch, bộ lọc, phân trang, luồng phê duyệt) và hiển thị UI theo quyền.",
-          "Đóng góp thành phần tái sử dụng cho hệ thống thiết kế (design system) nội bộ dùng chung giữa các nhóm.",
-          "Viết test bằng Jest và React Testing Library cho form giao dịch và quy tắc kiểm tra dữ liệu.",
-          "Đánh giá mã nguồn và hướng dẫn lập trình viên mới về các phương pháp tốt nhất cho frontend.",
+        impact: [
+          "Đóng góp component tái sử dụng cho design system nội bộ dùng chung giữa các team.",
+          "Viết test Jest và React Testing Library cho form giao dịch và quy tắc validation.",
+          "Review code và mentor các bạn junior về best practice frontend.",
+          "Project of the Year, ISB Vietnam (01/2023 và 01/2024).",
         ],
       },
     },
   },
   projects: {
-    title: "Dự án cá nhân",
-    subtitle: "Các dự án tôi tự xây dựng một mình, từ đầu đến cuối.",
-    techStackLabel: "Công nghệ:",
+    eyebrow: "02 — Cá nhân & R&D",
+    title: "Dự án cá nhân tiêu biểu",
+    subtitle: "Tự xây dựng end-to-end, mã nguồn công khai trên GitHub.",
+    source: "Mã nguồn trên GitHub",
     items: {
-      "document-template-library": {
-        role: "Document Template Library · Lập trình viên Full-Stack",
-        highlights: [
-          "Xây dựng web app chọn mẫu Word (hợp đồng, báo cáo), chỉnh sửa bằng trình soạn thảo rich-text và xuất lại file .docx.",
-          "Viết API Express chuyển đổi DOCX→HTML (mammoth) và HTML→DOCX, lưu tệp riêng cho từng người dùng và chống tấn công path traversal; kiểm thử đơn vị bằng Node.js test runner.",
+      "tutor-app": {
+        title: "Tutor Marketplace Platform",
+        summary:
+          "Nền tảng thuê gia sư với 3 vai trò học viên, gia sư, admin: yêu cầu đặt lịch, buổi học, tài liệu, bài tập, bài nộp và thông báo.",
+        points: [
+          { label: "Schema", text: "Prisma schema 17 model trên PostgreSQL." },
+          { label: "Bảo mật", text: "Đăng nhập NextAuth, xác thực email, route phân quyền theo vai trò và input API được validate bằng Zod." },
+          { label: "AI", text: "Tích hợp LLM API gợi ý chấm bài và soạn giáo án từ PDF upload, có rate limiting." },
         ],
       },
-      "tutor-app": {
-        role: "Tutor Marketplace Platform · Lập trình viên Full-Stack",
-        highlights: [
-          "Xây dựng nền tảng thuê gia sư với vai trò học viên, gia sư và quản trị viên: yêu cầu đặt lịch, buổi học, tài liệu, bài tập, bài nộp và thông báo trên cơ sở dữ liệu Prisma gồm 17 bảng.",
-          "Triển khai đăng nhập NextAuth, xác thực email, phân quyền trang theo vai trò và kiểm tra dữ liệu đầu vào API bằng Zod.",
-          "Tích hợp LLM API để gợi ý chấm bài và soạn nháp giáo án từ PDF tải lên, có giới hạn số lượt gọi.",
+      "document-template-library": {
+        title: "Document Template Library",
+        summary:
+          "Chọn mẫu Word (hợp đồng, báo cáo), chỉnh sửa trong rich-text editor và xuất lại file .docx.",
+        points: [
+          { label: "API", text: "Express API chuyển đổi DOCX→HTML (mammoth) và HTML→DOCX." },
+          { label: "Bảo mật", text: "Lưu file theo từng người dùng, chống path traversal." },
+          { label: "Testing", text: "Unit test bằng Node.js test runner." },
         ],
       },
     },
+  },
+  career: {
+    eyebrow: "03 — Kinh nghiệm",
+    title: "Lộ trình sự nghiệp & vai trò dẫn dắt",
+    subtitle:
+      "Năm dự án enterprise tại một công ty, phát triển từ frontend developer lên full-stack engineer làm việc trực tiếp với khách hàng.",
+    company: "ISB Vietnam (IVC) — Full-Stack Software Engineer",
+    companyMeta: "Outsourcing phần mềm · TP. Hồ Chí Minh · 05/2022 – Nay",
+    items: [
+      {
+        period: "04/2026 – Nay",
+        role: "Full-Stack Developer · client-facing",
+        project: "Pubcare · Financial Information System",
+        body: "Phụ trách module end-to-end trên Next.js/Laravel và Vue.js/ASP.NET Core; dẫn dắt thảo luận requirement với khách hàng và xử lý lỗi UAT.",
+      },
+      {
+        period: "05/2025 – 04/2026",
+        role: "Frontend Developer",
+        project: "University Admission & Registration System",
+        body: "Xây dựng thư viện form có validation dùng chung, tăng 15% hiệu suất phát triển của team.",
+        award: "Project of the Year 01/2026",
+      },
+      {
+        period: "05/2024 – 05/2025",
+        role: "Full-Stack Developer",
+        project: "Hospitality Management System · Team 20 người",
+        body: "REST API Spring Boot cho xếp hàng đặt chỗ, đặt bàn và thanh toán; JWT và phân quyền theo vai trò; thiết kế và tối ưu schema PostgreSQL; viết tài liệu Detailed Design và Unit Test.",
+      },
+      {
+        period: "05/2022 – 05/2024",
+        role: "Frontend Developer",
+        project: "Banking Transaction System",
+        body: "Module lõi tiền gửi và cho vay; đóng góp cho design system nội bộ; review code và mentor junior.",
+        award: "Project of the Year 01/2023 & 01/2024",
+      },
+    ],
+    leadershipTitle: "Dẫn dắt & làm việc với khách hàng",
+    leadership: [
+      "Sub-leader và developer làm việc trực tiếp với khách hàng tại ISB Vietnam.",
+      "Làm việc với khách hàng từ requirement đến UAT, bao gồm khách hàng Nhật Bản.",
+      "Đọc, làm rõ và xác nhận spec, yêu cầu nghiệp vụ bằng tiếng Anh (B1, Axcela 02/2025).",
+      "Review code và mentor junior về best practice frontend.",
+    ],
+    educationTitle: "Học vấn",
+    education: ["Đại học Công nghệ TP.HCM (HUTECH)", "Cử nhân Công nghệ Thông tin · 2018 – 04/2022"],
+  },
+  stack: {
+    eyebrow: "04 — Kiến trúc & Stack",
+    title: "Tech stack theo nhóm năng lực",
+    subtitle: "Những công nghệ tôi đã dùng để đưa sản phẩm lên production, đúng như trong CV.",
+    groups: {
+      frontend: { title: "Frontend Architecture", note: "SPA và SSR, quản lý state, form có validation, i18n." },
+      backend: { title: "Backend & APIs", note: "REST API trên .NET, Java và PHP; thống nhất API contract qua Postman." },
+      data: { title: "Data & Security", note: "Thiết kế schema quan hệ, tối ưu truy vấn, xác thực và phân quyền theo vai trò." },
+      quality: { title: "Testing & DevOps / AI Workflow", note: "Unit test, tài liệu thiết kế, môi trường dev bằng container, code với AI." },
+    },
+    familiarLabel: "Có kinh nghiệm cơ bản",
+    learningLabel: "Đang học",
   },
   contact: {
-    title: "Liên hệ",
-    subtitle:
-      "Bạn có dự án cần thực hiện hoặc muốn kết nối? Tôi rất sẵn lòng lắng nghe.",
-    info: {
-      email: "Email",
-      phone: "Điện thoại",
-      location: "Địa chỉ",
-    },
-    form: {
-      name: "Họ tên",
-      email: "Email",
-      message: "Tin nhắn",
-      namePlaceholder: "Nhập họ tên của bạn",
-      emailPlaceholder: "ban@example.com",
-      messagePlaceholder: "Hãy kể cho tôi về dự án của bạn...",
-      submit: "Gửi tin nhắn",
-      submitted: "Đã gửi tin nhắn!",
-    },
+    eyebrow: "05 — Liên hệ",
+    title: "Cùng trao đổi về vị trí Middle+ / Senior tiếp theo.",
+    body: "Tôi sẵn sàng cho vị trí Full-Stack hoặc Frontend Engineer. Email là cách nhanh nhất để liên hệ.",
+    copy: "Sao chép email",
+    copied: "Đã sao chép email",
+    copyFailed: "Không sao chép được — vui lòng chọn địa chỉ thủ công",
+    emailLabel: "Email",
+    phoneLabel: "Điện thoại",
+    locationLabel: "Địa điểm",
+    location: "TP. Hồ Chí Minh, Việt Nam",
   },
-  footer: {
-    copyright: "Hồ sơ cá nhân. Xây dựng bằng React & Tailwind CSS.",
-  },
+  footer: { note: "Xây dựng với React, TypeScript & Tailwind CSS." },
 };

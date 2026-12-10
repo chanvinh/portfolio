@@ -3,152 +3,234 @@ import type { LocaleData } from "./types";
 export const en: LocaleData = {
   meta: {
     description:
-      "Personal portfolio showcasing projects, skills, and experience.",
+      "Ung Chan Vinh — Full-Stack Software Engineer (Frontend-focused): React, Next.js, TypeScript. Enterprise case studies, projects and experience.",
   },
-  nav: [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Experiences", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact Now", href: "#contact" },
-  ],
-  header: {
+  nav: {
+    links: [
+      { id: "case-studies", label: "Case Studies" },
+      { id: "experience", label: "Experience" },
+      { id: "stack", label: "Architecture & Stack" },
+      { id: "contact", label: "Contact" },
+    ],
+    downloadCv: "Download CV",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    skipToContent: "Skip to content",
+    switchToLight: "Switch to light theme",
+    switchToDark: "Switch to dark theme",
+    language: "Language",
   },
-  profile: {
-    role: "Full-Stack Software Engineer",
-    location: "Ho Chi Minh City, Vietnam",
-    hero: {
-      greeting: {
-        before: "Hi! I'm Chan Vinh, A ",
-        highlight: "Full-Stack Software Engineer",
-        after: " Based in Vietnam",
-      },
-      subtitle: {
-        line1: "A problem solver and enjoy",
-        line2: {
-          before: "building better ",
-          highlight: "web experiences.",
-        },
-      },
-      resumeButton: "My Resume",
-    },
-    about: {
-      sectionLabel: "About me & Skills",
-      introTitle: "Hi! I'm {name}, A {role}",
-      intro:
-        "Full-Stack Software Engineer with 4+ years delivering enterprise web applications for banking, healthcare, education and finance clients, including Japanese clients. Strong in React/Next.js + TypeScript on the frontend and ASP.NET Core, Java Spring Boot and PHP Laravel REST APIs. I work directly with clients from requirements to UAT, act as sub-leader, and mentor junior developers. Three-time Project of the Year winner at ISB Vietnam.",
-      expertiseTitle: "Client communication & continuous learning",
-      expertise:
-        "I read, clarify and confirm specs and business requirements with clients in English, and have experience working with Japanese clients. Currently learning Microservices architecture, CI/CD with GitHub Actions, and AWS.",
-      techStackTitle: "My tech stack",
-    },
+  hero: {
+    eyebrow: "Ung Chan Vinh · Full-Stack Software Engineer",
+    title: "Frontend architecture and full-stack delivery for enterprise web.",
+    lead:
+      "4+ years delivering enterprise web applications for banking, healthcare, education, hospitality and finance clients, including Japanese clients. Strong in React / Next.js + TypeScript, with REST APIs on ASP.NET Core, Java Spring Boot and PHP Laravel. I work directly with clients from requirements to UAT, act as sub-leader and mentor junior developers.",
+    availability: "Open to Middle+ / Senior Full-Stack & Frontend roles",
+    primaryCta: "Explore Case Studies",
+    secondaryCta: "Get in Touch",
+    metrics: [
+      { value: "4+", label: "Years of experience" },
+      { value: "3×", label: "Project of the Year, ISB Vietnam" },
+      { value: "5", label: "Enterprise systems delivered" },
+      { value: "Client-facing", label: "Sub-leader & mentor" },
+    ],
   },
-  experience: {
-    title: "Experiences",
-    subtitle: "5 enterprise projects at ISB Vietnam (IVC) across banking, hospitality, education, healthcare and finance, as sub-leader and client-facing developer.",
-    techStackLabel: "Tech stack:",
-    productivityLabel: "Productivity Tools:",
+  caseStudies: {
+    eyebrow: "01 — Case Studies",
+    title: "Featured engineering work",
+    subtitle:
+      "Enterprise projects delivered at ISB Vietnam. Client names and confidential details are omitted.",
+    teamOf: "Team of {n}",
+    contextLabel: "Context & Scale",
+    ownershipLabel: "Ownership & Architecture",
+    impactLabel: "Key Decisions & Impact",
+    stackLabel: "Stack",
+    expand: "Read case study",
+    collapse: "Close case study",
     items: {
       fis: {
-        role: "Financial Information System · Full-Stack Developer · Team of 7 · 06/2026 - Present",
-        highlights: [
-          "Owned the PDF generation, rendering and digital signature modules end-to-end (Vue.js/Quasar frontend, ASP.NET Core services).",
+        title: "Financial Information System",
+        domain: "Finance · Document compliance",
+        role: "Full-Stack Developer",
+        summary:
+          "End-to-end PDF generation, rendering and digital signature workflow with approval status and signature audit history.",
+        headline: "−20% feature delivery time",
+        context:
+          "A financial document platform where documents are generated, versioned, approved and digitally signed under stakeholders' compliance and document-workflow rules. Team of 7.",
+        ownership: [
+          "Owned the PDF generation, rendering and digital signature modules end-to-end: Vue.js/Quasar frontend and ASP.NET Core services.",
           "Built ASP.NET Core APIs and SQL Server queries for document metadata, versioning, approval status and signature audit history.",
           "Structured frontend state with Pinia and built reusable Quasar components for document lists, previews and approval screens.",
-          "Turned stakeholders' compliance and document-workflow rules into technical design; diagnosed and hot-fixed defects during client UAT.",
-          "Wrote Vitest unit tests for document-state and signing logic; adopted GitHub Copilot for service code and test-case generation, cutting feature delivery time by 20%.",
+        ],
+        impact: [
+          "Adopted GitHub Copilot for service code and test-case generation, cutting feature delivery time by 20%.",
+          "Turned compliance and document-workflow rules into technical design.",
+          "Diagnosed and hot-fixed defects during client UAT.",
+          "Covered document-state and signing logic with Vitest unit tests.",
         ],
       },
       pubcare: {
-        role: "Pubcare — Clinic Queue Management SaaS · Full-Stack Developer · Team of 5 · 04/2026 - Present",
-        highlights: [
+        title: "Pubcare — Clinic Queue Management SaaS",
+        domain: "Healthcare · SaaS",
+        role: "Full-Stack Developer",
+        summary:
+          "Patient queuing, online appointment booking and automated notifications, with real-time queue screens for reception and doctors.",
+        headline: "Led requirements → UAT with the client",
+        context:
+          "A clinic queue management SaaS used by reception staff and doctors. Team of 5, working directly with the client on requirements.",
+        ownership: [
           "Built patient queuing, online appointment booking and automated notifications with Next.js and Laravel.",
-          "Implemented RBAC and strict validation for medical-staff APIs; refactored frontend state management.",
           "Designed MySQL tables for patients, appointments, queue tickets and staff roles; implemented Laravel migrations, Eloquent models and request validation.",
-          "Built real-time queue status screens for reception and doctors, and multi-step booking forms with React Hook Form.",
-          "Set up a Docker-based local environment so every developer runs the same stack; wrote Jest tests for booking and queue components.",
+          "Built real-time queue status screens and multi-step booking forms with React Hook Form.",
+        ],
+        impact: [
+          "Implemented RBAC and strict validation for medical-staff APIs.",
           "Led client requirement discussions and resolved critical UAT blockers before release.",
+          "Set up a Docker-based local environment so every developer runs the same stack.",
+          "Refactored frontend state management; wrote Jest tests for booking and queue components.",
         ],
       },
-      ucaro: {
-        role: "University Admission & Registration System · Frontend Developer · Team of 10 · 05/2025 - 04/2026 · ★ Project of the Year",
-        highlights: [
-          "Built responsive, SEO-friendly multi-step admission and registration flows with persistent state.",
-          "Created a reusable validated form component library (React Hook Form + Yup), raising team development efficiency by 15% and reducing form submission errors.",
-          "Integrated REST APIs for application submission, document upload, application status tracking and result lookup.",
-          "Implemented multi-language support (i18n) and applied Next.js SSR/SSG, code splitting and lazy-loaded routes.",
+      admission: {
+        title: "University Admission & Registration System",
+        domain: "Education · Public-facing",
+        role: "Frontend Developer",
+        summary:
+          "Responsive, SEO-friendly multi-step admission and registration flows with persistent state and multi-language support.",
+        headline: "+15% team development efficiency",
+        context:
+          "A public admission portal: application submission, document upload, status tracking and result lookup, in multiple languages. Team of 10.",
+        ownership: [
+          "Created a reusable validated form component library (React Hook Form + Yup) for the team.",
+          "Built multi-step admission and registration flows with persistent state.",
+          "Applied Next.js SSR/SSG, code splitting and lazy-loaded routes; implemented i18n.",
+          "Integrated REST APIs for submission, document upload, status tracking and result lookup.",
+        ],
+        impact: [
+          "The shared form library raised team development efficiency by 15% and reduced form submission errors.",
           "Maintained unit test coverage with Jest and consistent frontend coding standards.",
+          "Project of the Year, ISB Vietnam (01/2026).",
         ],
       },
-      nehop: {
-        role: "Hospitality Management System · Full-Stack Developer · Team of 20 · 05/2024 - 05/2025",
-        highlights: [
-          "Authored Detailed Design (DD) and Unit Test (UT) documents for end-to-end features.",
-          "Developed Spring Boot REST APIs for reservation queuing, table booking and billing.",
-          "Implemented JWT authentication and role-based authorization for staff, managers and admins in Spring Boot.",
-          "Designed and optimized PostgreSQL schemas and queries for data consistency and performance.",
-          "Built responsive UIs and reusable form components with Next.js and React Hook Form.",
-          "Agreed API contracts with the frontend team using Postman collections.",
-        ],
-      },
-      "core-banking": {
-        role: "Banking Transaction System · Frontend Developer · Team of 15 · 05/2022 - 05/2024 · ★ Project of the Year 2023 & 2024",
-        highlights: [
+      banking: {
+        title: "Banking Transaction System",
+        domain: "Banking · Core transactions",
+        role: "Frontend Developer",
+        summary:
+          "Core deposit and loan processing modules with secure asynchronous transaction flows and data-heavy approval screens.",
+        headline: "2× Project of the Year",
+        context:
+          "Core banking web modules for deposit and loan processing, built by a team of 15.",
+        ownership: [
           "Developed core banking modules (deposit and loan processing) with Next.js and TypeScript.",
           "Handled secure asynchronous transaction flows and API side effects with Redux Saga.",
-          "Built data-heavy screens (transaction lists, filters, pagination, approval flows) and permission-based UI rendering.",
+          "Built data-heavy screens (transaction lists, filters, pagination, approval flows) with permission-based UI rendering.",
+        ],
+        impact: [
           "Contributed reusable components to the internal design system used across teams.",
           "Wrote Jest and React Testing Library tests for transaction forms and validation rules.",
           "Reviewed code and mentored junior developers on frontend best practices.",
+          "Project of the Year, ISB Vietnam (01/2023 and 01/2024).",
         ],
       },
     },
   },
   projects: {
-    title: "Personal Projects",
-    subtitle: "Side projects I built solo, end-to-end.",
-    techStackLabel: "Tech stack:",
+    eyebrow: "02 — Personal & R&D",
+    title: "Selected personal projects",
+    subtitle: "Built solo, end-to-end, with source code on GitHub.",
+    source: "Source on GitHub",
     items: {
-      "document-template-library": {
-        role: "Document Template Library · Full-Stack Developer",
-        highlights: [
-          "Built a web app to pick Word templates (contracts, reports), edit them in a rich-text editor and export back to .docx.",
-          "Wrote an Express API that converts DOCX→HTML (mammoth) and HTML→DOCX, with per-user file storage protected against path traversal; unit-tested with the Node.js test runner.",
+      "tutor-app": {
+        title: "Tutor Marketplace Platform",
+        summary:
+          "A tutor-hiring platform with student, tutor and admin roles: booking requests, lessons, materials, assignments, submissions and notifications.",
+        points: [
+          { label: "Schema", text: "17-model Prisma schema on PostgreSQL." },
+          { label: "Security", text: "NextAuth login, email verification, role-protected routes and Zod-validated API inputs." },
+          { label: "AI", text: "LLM API for grading suggestions and lesson-plan drafts from uploaded PDFs, with rate limiting." },
         ],
       },
-      "tutor-app": {
-        role: "Tutor Marketplace Platform · Full-Stack Developer",
-        highlights: [
-          "Built a tutor-hiring platform with student, tutor and admin roles: booking requests, lessons, materials, assignments, submissions and notifications on a 17-model Prisma schema.",
-          "Implemented NextAuth login, email verification, role-protected routes and Zod-validated API inputs.",
-          "Integrated an LLM API for AI grading suggestions and lesson-plan drafts from uploaded PDFs, with rate limiting.",
+      "document-template-library": {
+        title: "Document Template Library",
+        summary:
+          "Pick Word templates (contracts, reports), edit them in a rich-text editor and export back to .docx.",
+        points: [
+          { label: "API", text: "Express API converting DOCX→HTML (mammoth) and HTML→DOCX." },
+          { label: "Security", text: "Per-user file storage protected against path traversal." },
+          { label: "Testing", text: "Unit-tested with the Node.js test runner." },
         ],
       },
     },
+  },
+  career: {
+    eyebrow: "03 — Experience",
+    title: "Career timeline & leadership",
+    subtitle:
+      "Five enterprise projects at one company, growing from frontend developer to client-facing full-stack engineer.",
+    company: "ISB Vietnam (IVC) — Full-Stack Software Engineer",
+    companyMeta: "Software outsourcing · Ho Chi Minh City · 05/2022 – Present",
+    items: [
+      {
+        period: "04/2026 – Present",
+        role: "Full-Stack Developer · client-facing",
+        project: "Pubcare · Financial Information System",
+        body: "Own modules end-to-end across Next.js/Laravel and Vue.js/ASP.NET Core; lead client requirement discussions and resolve UAT defects.",
+      },
+      {
+        period: "05/2025 – 04/2026",
+        role: "Frontend Developer",
+        project: "University Admission & Registration System",
+        body: "Built the team's reusable validated form library, raising team development efficiency by 15%.",
+        award: "Project of the Year 01/2026",
+      },
+      {
+        period: "05/2024 – 05/2025",
+        role: "Full-Stack Developer",
+        project: "Hospitality Management System · Team of 20",
+        body: "Spring Boot REST APIs for reservation queuing, table booking and billing; JWT and role-based authorization; PostgreSQL schema design and optimization; authored Detailed Design and Unit Test documents.",
+      },
+      {
+        period: "05/2022 – 05/2024",
+        role: "Frontend Developer",
+        project: "Banking Transaction System",
+        body: "Core deposit and loan modules; contributed to the internal design system; reviewed code and mentored junior developers.",
+        award: "Project of the Year 01/2023 & 01/2024",
+      },
+    ],
+    leadershipTitle: "Leadership & client work",
+    leadership: [
+      "Sub-leader and client-facing developer at ISB Vietnam.",
+      "Work directly with clients from requirements to UAT, including Japanese clients.",
+      "Read, clarify and confirm specs and business requirements in English (B1, Axcela 02/2025).",
+      "Review code and mentor junior developers on frontend best practices.",
+    ],
+    educationTitle: "Education",
+    education: ["HUTECH University of Technology", "Bachelor of Information Technology · 2018 – 04/2022"],
+  },
+  stack: {
+    eyebrow: "04 — Architecture & Stack",
+    title: "Technical stack, grouped by domain",
+    subtitle: "Tools I have shipped to production with, as listed in my CV.",
+    groups: {
+      frontend: { title: "Frontend Architecture", note: "SPA and SSR apps, state management, validated forms, i18n." },
+      backend: { title: "Backend & APIs", note: "REST APIs across .NET, Java and PHP; API contracts agreed via Postman." },
+      data: { title: "Data & Security", note: "Relational schema design, query optimization, auth and role-based access." },
+      quality: { title: "Testing & DevOps / AI Workflow", note: "Unit testing, design documentation, containerized dev environments, AI-assisted coding." },
+    },
+    familiarLabel: "Also familiar with",
+    learningLabel: "Currently learning",
   },
   contact: {
-    title: "Contact",
-    subtitle:
-      "Have a project in mind or want to connect? I'd love to hear from you.",
-    info: {
-      email: "Email",
-      phone: "Phone",
-      location: "Location",
-    },
-    form: {
-      name: "Name",
-      email: "Email",
-      message: "Message",
-      namePlaceholder: "Your name",
-      emailPlaceholder: "you@example.com",
-      messagePlaceholder: "Tell me about your project...",
-      submit: "Send Message",
-      submitted: "Message Sent!",
-    },
+    eyebrow: "05 — Contact",
+    title: "Let's talk about your next Middle+ / Senior role.",
+    body: "I'm open to Full-Stack or Frontend Engineer positions. Email is the fastest way to reach me.",
+    copy: "Copy email",
+    copied: "Email copied to clipboard",
+    copyFailed: "Couldn't copy — please select the address manually",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
+    locationLabel: "Location",
+    location: "Ho Chi Minh City, Vietnam",
   },
-  footer: {
-    copyright: "Portfolio. Built with React & Tailwind CSS.",
-  },
+  footer: { note: "Built with React, TypeScript & Tailwind CSS." },
 };

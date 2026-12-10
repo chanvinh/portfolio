@@ -1,151 +1,103 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { HiMail, HiLocationMarker, HiPhone } from "react-icons/hi";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { SectionWrapper, FadeIn } from "@/components/layout/section-wrapper";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { useEffect, useState } from "react";
+import { HiCheck, HiClipboardCopy } from "react-icons/hi";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile } from "@/data/profile";
 import { useLocale } from "@/context/locale-context";
+import { buttonStyles, Eyebrow } from "@/components/ui/primitives";
 
-interface FormData {
-  name: string;
-  email: string;
-  message: string;
-}
+type CopyState = "idle" | "copied" | "failed";
 
 export function Contact() {
   const { t } = useLocale();
-  const { title, subtitle, info, form } = t.contact;
+  const c = t.contact;
+  const [copyState, setCopyState] = useState<CopyState>("idle");
 
-  const contactInfo = [
-    {
-      icon: HiMail,
-      label: info.email,
-      value: profile.email,
-      href: `mailto:${profile.email}`,
-    },
-    {
-      icon: HiPhone,
-      label: info.phone,
-      value: profile.phone,
-      href: profile.phoneHref,
-    },
-    {
-      icon: HiLocationMarker,
-      label: info.location,
-      value: t.profile.location,
-    },
+  useEffect(() => {
+    if (copyState === "idle") return;
+    const timer = setTimeout(() => setCopyState("idle"), 2500);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  };
+
+  const details = [
+    { label: c.phoneLabel, value: profile.phone, href: profile.phoneHref },
+    { label: c.locationLabel, value: c.location },
   ];
 
-  const [formData, setFormData] = useState<FormData>({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
-
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
   return (
-    <SectionWrapper id="contact">
-      <SectionHeading title={title} subtitle={subtitle} />
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="max-w-3xl">
+          <Eyebrow>{c.eyebrow}</Eyebrow>
+          <h2 id="contact-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            {c.title}
+          </h2>
+          <p className="mt-4 text-muted">{c.body}</p>
+        </div>
 
-      <div className="grid gap-10 lg:grid-cols-5">
-        <FadeIn className="lg:col-span-2">
-          <div className="space-y-6">
-            {contactInfo.map((item) => (
-              <div key={item.label} className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-base font-medium text-muted">{item.label}</p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="text-base text-foreground transition-colors hover:text-primary"
-                    >
-                      {item.value}
-                    </a>
+        <div className="mt-10 flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <a
+            href={`mailto:${profile.email}`}
+            className="break-all rounded-md font-mono text-base hover:text-accent sm:text-lg"
+          >
+            {profile.email}
+          </a>
+          <button type="button" onClick={copyEmail} className={buttonStyles.primary}>
+            {copyState === "copied" ? (
+              <HiCheck className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <HiClipboardCopy className="h-4 w-4" aria-hidden="true" />
+            )}
+            {c.copy}
+          </button>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <dl className="flex flex-col gap-4 text-sm sm:flex-row sm:gap-10">
+            {details.map((d) => (
+              <div key={d.label}>
+                <dt className="font-mono text-xs uppercase tracking-wider text-muted">{d.label}</dt>
+                <dd className="mt-1">
+                  {d.href ? (
+                    <a href={d.href} className="rounded-md hover:text-accent">{d.value}</a>
                   ) : (
-                    <p className="text-base text-foreground">{item.value}</p>
+                    d.value
                   )}
-                </div>
+                </dd>
               </div>
             ))}
+          </dl>
+          <div className="flex gap-1">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={buttonStyles.icon}>
+              <FaGithub className="h-[18px] w-[18px]" />
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={buttonStyles.icon}>
+              <FaLinkedin className="h-[18px] w-[18px]" />
+            </a>
           </div>
-        </FadeIn>
-
-        <FadeIn delay={0.15} className="lg:col-span-3">
-          <Card hover={false}>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label htmlFor="name" className="mb-1.5 block text-base font-medium">
-                  {form.name}
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-base transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  placeholder={form.namePlaceholder}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="mb-1.5 block text-base font-medium">
-                  {form.email}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-base transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  placeholder={form.emailPlaceholder}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-base font-medium">
-                  {form.message}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full resize-none rounded-lg border border-border bg-background px-4 py-2.5 text-base transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  placeholder={form.messagePlaceholder}
-                />
-              </div>
-
-              <Button type="submit" size="lg" className="w-full sm:w-auto">
-                {isSubmitted ? form.submitted : form.submit}
-              </Button>
-            </form>
-          </Card>
-        </FadeIn>
+        </div>
       </div>
-    </SectionWrapper>
+
+      {/* Toast: the live region stays mounted so screen readers announce changes. */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
+      >
+        {copyState !== "idle" && (
+          <p className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm shadow-lg">
+            {copyState === "copied" ? c.copied : c.copyFailed}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -1,36 +1,32 @@
 import { useLocale } from "@/context/locale-context";
 import type { Locale } from "@/locales";
 
-const languages: { code: Locale; label: string }[] = [
-  { code: "en", label: "EN" },
-  { code: "vi", label: "VI" },
-];
+const languages: Locale[] = ["en", "vi"];
 
 export function LanguageSwitcher() {
-  const { locale, setLocale } = useLocale();
+  const { locale, setLocale, t } = useLocale();
 
   return (
     <div
-      className="flex items-center rounded-lg border border-border bg-surface p-0.5"
+      className="flex items-center rounded-lg border border-border p-0.5"
       role="group"
-      aria-label="Language"
+      aria-label={t.nav.language}
     >
-      {languages.map(({ code, label }) => {
+      {languages.map((code) => {
         const isActive = locale === code;
-
         return (
           <button
             key={code}
             type="button"
             onClick={() => setLocale(code)}
-            className={`rounded-md px-2.5 py-1 text-sm font-medium transition-colors duration-200 ${
+            aria-pressed={isActive}
+            className={`rounded-md px-2 py-1 font-mono text-xs uppercase transition-colors ${
               isActive
-                ? "bg-primary text-white"
+                ? "bg-foreground/10 text-foreground"
                 : "text-muted hover:text-foreground"
             }`}
-            aria-pressed={isActive}
           >
-            {label}
+            {code}
           </button>
         );
       })}

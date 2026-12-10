@@ -1,24 +1,23 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary: "#3B82F6",
-        secondary: "#6366F1",
-        background: "var(--color-background)",
-        foreground: "var(--color-foreground)",
-        surface: "var(--color-surface)",
-        muted: "var(--color-muted)",
-        border: "var(--color-border)",
+        background: token("bg"),
+        surface: token("surface"),
+        foreground: token("fg"),
+        muted: token("muted"),
+        border: token("border"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-      },
-      fontSize: {
-        base: ["18px", { lineHeight: "1.5" }],
-        highlight: ["24px", { lineHeight: "1.4" }],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
     },
   },
