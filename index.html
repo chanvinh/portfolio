@@ -1,25 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal portfolio showcasing projects, skills, and experience."
+      content="Ung Chan Vinh — Full-Stack Software Engineer (Frontend-focused): React, Next.js, TypeScript. Enterprise case studies, projects and experience."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>Vinh Portfolio</title>
+    <title>Ung Chan Vinh — Full-Stack Software Engineer</title>
     <script>
-      document.documentElement.classList.add("dark");
+      // Apply the saved theme before paint; dark is the default.
+      if (localStorage.getItem("portfolio-theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      }
     </script>
-    <script type="module" crossorigin src="/portfolio/assets/index-DfFC6EFj.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DpoBdCrO.css">
+    <script type="module" crossorigin src="/portfolio/assets/index-D9Ey35vX.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DSnpwYi1.css">
   </head>
   <body>
     <div id="root"></div>
