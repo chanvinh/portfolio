@@ -23,7 +23,7 @@ export function Projects() {
 
               <dl className="mt-6 space-y-3 text-sm">
                 {item.points.map((point) => (
-                  <div key={point.label} className="grid grid-cols-[5.5rem_1fr] gap-3">
+                  <div key={point.label} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-3">
                     <dt className="font-mono text-xs uppercase leading-5 tracking-wider text-accent">
                       {point.label}
                     </dt>

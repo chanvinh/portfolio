@@ -41,7 +41,7 @@ export function CaseStudies() {
                       </p>
                       <p className="mt-3 leading-relaxed">{item.summary}</p>
                     </div>
-                    <div className="flex items-end justify-between gap-4 lg:col-span-4 lg:flex-col lg:items-end">
+                    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 lg:col-span-4 lg:flex-col lg:items-end">
                       <p className="font-mono text-sm text-accent lg:text-right">{item.headline}</p>
                       <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-muted group-hover:text-foreground">
                         <span className="group-open:hidden">{cs.expand}</span>

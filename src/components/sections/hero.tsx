@@ -46,24 +46,25 @@ export function Hero() {
 
         {/* Bento: tall portrait fills column 1 rows 1–2; metrics auto-flow around it. */}
         <div className="grid grid-cols-2 gap-3 self-center lg:col-span-5">
-          <figure className="row-span-2 overflow-hidden rounded-xl border border-border bg-surface">
+          {/* Image is absolute so the metric cards, not the photo, set the row heights. */}
+          <figure className="relative row-span-2 overflow-hidden rounded-xl border border-border bg-surface">
             <img
               src={profile.avatar}
               alt={profile.fullName}
               width={600}
               height={800}
-              className="h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </figure>
           {hero.metrics.map((metric) => (
             <dl
               key={metric.label}
-              className="flex min-h-[8.5rem] flex-col justify-between rounded-xl border border-border bg-surface p-5"
+              className="flex min-h-[8.5rem] flex-col justify-between rounded-xl border border-border bg-surface p-4 sm:p-5"
             >
               <dt className="order-2 text-sm text-muted">{metric.label}</dt>
               <dd
                 className={`order-1 font-semibold tracking-tight ${
-                  metric.value.length > 4 ? "text-lg sm:text-xl" : "text-3xl"
+                  metric.value.length > 4 ? "text-[15px] sm:text-xl" : "text-3xl"
                 }`}
               >
                 {metric.value}
