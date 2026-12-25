@@ -24,7 +24,7 @@ export const vi: LocaleData = {
     eyebrow: "Ung Chan Vinh · Full-Stack Software Engineer",
     title: "Kiến trúc Frontend và triển khai Full-Stack cho hệ thống web enterprise.",
     lead:
-      "Hơn 4 năm xây dựng ứng dụng web enterprise cho khách hàng ngân hàng, y tế, giáo dục, nhà hàng – khách sạn và tài chính, bao gồm khách hàng Nhật Bản. Thế mạnh React / Next.js + TypeScript, cùng REST API trên ASP.NET Core, Java Spring Boot và PHP Laravel. Làm việc trực tiếp với khách hàng từ requirement đến UAT, đảm nhận vai trò sub-leader và mentor cho các bạn junior.",
+      "Hơn 4 năm xây dựng ứng dụng web enterprise cho khách hàng ngân hàng, y tế, giáo dục và tài chính, bao gồm khách hàng Nhật Bản. Thế mạnh frontend với React, Next.js và TypeScript, cùng kinh nghiệm backend xây dựng REST API trên ASP.NET Core, Java Spring Boot và PHP Laravel. Làm việc trực tiếp với khách hàng từ requirement đến UAT, đảm nhận vai trò sub-leader và mentor cho các bạn junior. Ba lần đạt giải Project of the Year tại ISB Vietnam.",
     availability: "Sẵn sàng cho vị trí Middle+ / Senior Full-Stack & Frontend",
     primaryCta: "Xem Case Study",
     secondaryCta: "Liên hệ",
@@ -186,7 +186,7 @@ export const vi: LocaleData = {
         period: "05/2024 – 05/2025",
         role: "Full-Stack Developer",
         project: "Hospitality Management System · Team 20 người",
-        body: "REST API Spring Boot cho xếp hàng đặt chỗ, đặt bàn và thanh toán; JWT và phân quyền theo vai trò; thiết kế và tối ưu schema PostgreSQL; viết tài liệu Detailed Design và Unit Test.",
+        body: "REST API Spring Boot cho xếp hàng đặt chỗ, đặt bàn và thanh toán; JWT và phân quyền theo vai trò; thiết kế và tối ưu schema PostgreSQL; giao diện responsive và form tái sử dụng với Next.js, React Hook Form; thống nhất API contract qua Postman; viết tài liệu Detailed Design và Unit Test.",
       },
       {
         period: "05/2022 – 05/2024",

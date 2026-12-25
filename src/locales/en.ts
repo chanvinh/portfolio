@@ -24,7 +24,7 @@ export const en: LocaleData = {
     eyebrow: "Ung Chan Vinh · Full-Stack Software Engineer",
     title: "Frontend architecture and full-stack delivery for enterprise web.",
     lead:
-      "4+ years delivering enterprise web applications for banking, healthcare, education, hospitality and finance clients, including Japanese clients. Strong in React / Next.js + TypeScript, with REST APIs on ASP.NET Core, Java Spring Boot and PHP Laravel. I work directly with clients from requirements to UAT, act as sub-leader and mentor junior developers.",
+      "4+ years delivering enterprise web applications for banking, healthcare, education and finance clients, including Japanese clients. Strong frontend expertise in React, Next.js and TypeScript, with backend experience in ASP.NET Core, Java Spring Boot and PHP Laravel REST APIs. I work directly with clients from requirements to UAT, act as sub-leader and mentor junior developers. Three-time Project of the Year winner at ISB Vietnam.",
     availability: "Open to Middle+ / Senior Full-Stack & Frontend roles",
     primaryCta: "Explore Case Studies",
     secondaryCta: "Get in Touch",
@@ -187,7 +187,7 @@ export const en: LocaleData = {
         period: "05/2024 – 05/2025",
         role: "Full-Stack Developer",
         project: "Hospitality Management System · Team of 20",
-        body: "Spring Boot REST APIs for reservation queuing, table booking and billing; JWT and role-based authorization; PostgreSQL schema design and optimization; authored Detailed Design and Unit Test documents.",
+        body: "Spring Boot REST APIs for reservation queuing, table booking and billing; JWT and role-based authorization; PostgreSQL schema design and optimization; responsive UIs and reusable forms with Next.js and React Hook Form; agreed API contracts via Postman; authored Detailed Design and Unit Test documents.",
       },
       {
         period: "05/2022 – 05/2024",

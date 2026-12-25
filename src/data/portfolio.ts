@@ -52,14 +52,14 @@ export const projects: ProjectMeta[] = [
   {
     id: "document-template-library",
     href: "https://github.com/chanvinh/document-template-library",
-    stack: ["Next.js 15", "React 19", "TypeScript", "Tiptap", "shadcn/ui", "Tailwind CSS", "Express 5", "MongoDB"],
+    stack: ["Next.js 15", "React 19", "TypeScript", "Tiptap", "shadcn/ui", "Tailwind CSS", "Node.js", "Express 5", "MongoDB (Mongoose)"],
   },
 ];
 
 export const stackGroups: { id: string; items: string[] }[] = [
   {
     id: "frontend",
-    items: ["TypeScript", "React", "Next.js (SSR/SSG, code splitting)", "Vue.js", "Quasar", "Redux Toolkit", "Redux Saga", "Pinia", "React Hook Form", "Formik", "Zod", "Yup", "Tailwind CSS", "Bootstrap", "SCSS", "i18n"],
+    items: ["TypeScript", "JavaScript", "HTML5", "CSS3", "React", "Next.js (SSR/SSG, code splitting)", "Vue.js", "Quasar", "Redux Toolkit", "Redux Saga", "Pinia", "React Hook Form", "Formik", "Zod", "Yup", "Tailwind CSS", "Bootstrap", "SCSS", "i18n"],
   },
   {
     id: "backend",
@@ -71,7 +71,7 @@ export const stackGroups: { id: string; items: string[] }[] = [
   },
   {
     id: "quality",
-    items: ["Jest", "Vitest", "React Testing Library", "Docker", "Git", "GitLab", "Figma", "Detailed Design & UT docs", "GitHub Copilot", "Cursor AI"],
+    items: ["Jest", "Vitest", "React Testing Library", "Code review", "Docker", "Git", "GitLab", "Figma", "Detailed Design & UT docs", "GitHub Copilot", "Cursor AI"],
   },
 ];
 
